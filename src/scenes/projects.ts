@@ -2,21 +2,17 @@ import { content } from "../content";
 import { gsap, $, $$, RM, ScrollTrigger } from "../util";
 import { icons, sectionHead, hoverTilt } from "../ui";
 
-const stickerSize: Record<string, [number, number]> = { envelope: [681, 630], tulip: [385, 666], journal: [550, 658], quill: [527, 987], lamp: [655, 1010] };
-
 export const projectsTemplate = () => `
 <section class="sec tint-butter" id="projects" aria-labelledby="proj-title">
   <div class="proj-pin">
     <div class="wrap">${sectionHead("04", "projects", "Things I've <em>built</em>", "scroll sideways — each one is a small story").replace("<h2", '<h2 id="proj-title"')}</div>
     <div class="proj-viewport">
       <ul class="proj-track">
-        ${content.projects.map((p, i) => {
-          const [w, h] = stickerSize[p.sticker];
-          return `
+        ${content.projects.map((p, i) => `
         <li class="proj-card pw">
           <article class="paper" data-tear="0.9" aria-labelledby="pj-${i}">
             <span class="num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
-            <img class="pj-stk ${p.sticker}" src="/assets/v/${p.sticker}.webp" width="${w}" height="${h}" loading="lazy" alt="">
+            <img class="pj-stk" src="${p.sticker}" width="110" height="110" loading="lazy" alt="">
             <h3 id="pj-${i}">${p.title}</h3>
             <ul class="stack" aria-label="Tech stack">${p.stack.map((s) => `<li>${s}</li>`).join("")}</ul>
             <ul class="points">${p.points.map((t) => `<li>${t}</li>`).join("")}</ul>
@@ -27,8 +23,7 @@ export const projectsTemplate = () => `
             </div>
           </article>
           <i class="tape"></i>
-        </li>`;
-        }).join("")}
+        </li>`).join("")}
       </ul>
     </div>
     <div class="proj-prog" aria-hidden="true"><i></i></div>

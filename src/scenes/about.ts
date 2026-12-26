@@ -8,7 +8,7 @@ export const aboutTemplate = () => `
     <div class="about-art">
       <div class="art-par" data-par="0.55">
         <figure class="print" data-in data-rot="-3">
-          <img src="/assets/v/window.webp" width="736" height="1307" loading="lazy" alt="A painted window with falling autumn leaves, a vase of dried flowers, an open book and a cup of tea">
+          <img src="/assets/v/my_img.jpeg" width="736" height="1307" loading="lazy" alt="A painted window with falling autumn leaves, a vase of dried flowers, an open book and a cup of tea">
           <i class="tape t1"></i><i class="tape t2"></i>
         </figure>
       </div>
@@ -22,9 +22,6 @@ export const aboutTemplate = () => `
       <ul class="facts" data-in>
         ${a.facts.map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join("")}
       </ul>
-      <div class="stats" data-in>
-        ${a.stats.map((s) => `<div><strong><span data-count="${s.n}">0</span>${s.suffix}</strong><small>${s.label}</small></div>`).join("")}
-      </div>
       <div class="cta-row" data-in>
         <a class="btn solid" href="${content.resume}" download data-hot>${icons.download}<span>Download résumé</span></a>
         <a class="btn line" href="mailto:${content.email}" data-hot>${icons.mail}<span>Say hello</span></a>

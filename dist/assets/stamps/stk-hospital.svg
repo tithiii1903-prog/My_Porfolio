@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+  <!-- Die-cut cream paper sticker silhouette -->
+  <path d="M36 42 C36 26 52 20 110 20 C168 20 184 26 184 42 L192 152 C194 176 180 194 156 196 L64 196 C40 194 26 176 28 152 Z" fill="#fbf5ec" stroke="#e5d5bf" stroke-width="3"/>
+  <!-- Medical ledger card -->
+  <rect x="46" y="42" width="114" height="136" rx="8" fill="#f5ead8" stroke="#4a3b33" stroke-width="2.5"/>
+  <line x1="60" y1="62" x2="146" y2="62" stroke="#b98d55" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <!-- Dusty-rose medical cross -->
+  <rect x="92" y="74" width="22" height="52" rx="4" fill="#c9808a" stroke="#4a3b33" stroke-width="2"/>
+  <rect x="77" y="89" width="52" height="22" rx="4" fill="#c9808a" stroke="#4a3b33" stroke-width="2"/>
+  <!-- Ledger lines -->
+  <line x1="62" y1="142" x2="144" y2="142" stroke="#8a6a4b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="62" y1="156" x2="124" y2="156" stroke="#8a6a4b" stroke-width="2" stroke-linecap="round"/>
+  <!-- Antique brass stethoscope -->
+  <path d="M62 46 C44 64 42 104 68 124 C86 138 122 146 144 166" fill="none" stroke="#4a3b33" stroke-width="5" stroke-linecap="round"/>
+  <path d="M62 46 C44 64 42 104 68 124 C86 138 122 146 144 166" fill="none" stroke="#b98d55" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="152" cy="170" r="14" fill="#b98d55" stroke="#4a3b33" stroke-width="2.5"/>
+  <circle cx="152" cy="170" r="7" fill="#fbf5ec" stroke="#4a3b33" stroke-width="1.5"/>
+  <!-- Sage botanical sprig -->
+  <path d="M158 124 Q172 96 164 66" fill="none" stroke="#4a3b33" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="168" cy="96" rx="8" ry="4" transform="rotate(-35 168 96)" fill="#8b9d77" stroke="#4a3b33" stroke-width="1.5"/>
+  <ellipse cx="158" cy="80" rx="8" ry="4" transform="rotate(35 158 80)" fill="#8b9d77" stroke="#4a3b33" stroke-width="1.5"/>
+</svg>

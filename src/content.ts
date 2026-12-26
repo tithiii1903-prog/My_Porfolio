@@ -8,7 +8,7 @@ export type Project = {
   points: string[];
   live?: string;
   source?: string;
-  sticker: "envelope" | "tulip" | "journal" | "quill" | "lamp";
+  sticker: string;
 };
 
 export type Certificate = {
@@ -31,10 +31,11 @@ export const content = {
   year: new Date().getFullYear(),
 
   hero: {
-    eyebrow: "Portfolio · 2026",
-    headline: ["Code written", "with care."],
-    sub: "Full-stack developer building end-to-end web apps with React, Next.js, Node.js and Flask.",
+    
+    headline: ["Code written", "with love ."],
+    sub: "Software Developer passionate about building intuitive, visually engaging, and impactful digital experiences. With interests in Frontend, Full-Stack, and AI/ML Engineering.",
     hint: "Move your cursor — she's watching",
+    roles: ["Full-Stack Developer", "Frontend Developer", "AI / ML Engineer"],
   },
 
   nav: [
@@ -50,30 +51,26 @@ export const content = {
     lead: "Hello, I'm",
     note: "a developer who likes things to feel calm",
     paragraphs: [
-      "I'm a full-stack developer based in Jaipur. I build end-to-end web applications with React, Next.js, TypeScript, Node.js, Express and Flask — from REST APIs, JWT authentication and CRUD workflows to MongoDB, MySQL and SQLite — and ship them on Vercel and Render.",
-      "Alongside that I'm studying B.S. Data Science & Programming at IIT Madras, which keeps my Python, statistics, DBMS, OOP and machine-learning fundamentals sharp.",
+      "I'm a developer who enjoys bringing ideas to life through technology, creativity, and thoughtful problem-solving. My interests span Frontend Development, Full-Stack Engineering, and AI/ML, where I enjoy building everything from interactive web experiences to intelligent, data-driven applications.",
+      "I work with technologies like React, JavaScript, TypeScript, Node.js, Express, MongoDB, and Python, with experience building and deploying projects that solve practical problems. I enjoy exploring how different technologies come together to create products that are not only functional but also intuitive and engaging.",
     ],
     facts: [
       ["Based in", "Jaipur, India"],
       ["Studying", "B.S. Data Science · IIT Madras"],
-      ["Available", "Immediately · 20–30 hrs/week"],
-      ["Working", "Remote or Jaipur in-person"],
+      ["Exploring", "Frontend · Full Stack · AI/ML"],
+      ["Currently", "Building, learning & experimenting"],
     ] as [string, string][],
-    stats: [
-      { n: 5, suffix: "", label: "full-stack projects" },
-      { n: 3, suffix: "", label: "live deployments" },
-      { n: 400, suffix: "+", label: "event participants led" },
-    ],
+   
   },
 
   experience: {
     items: [
       {
-        kind: "Leadership",
-        when: "2025 — 2026",
-        title: "Head Organizer & Female Coordinator",
-        org: "College Events",
-        text: "Led a 5-member team to plan and run events for 400–500 participants — managing ₹19,000–20,000 budgets, logistics, vendor coordination and crowd management.",
+        kind: "Work Experience",
+        when: "Aug 2026 — Dec 2026",
+        title: "Frontend Developer",
+        org: "Zyoris Technology",
+        text: "Building and maintaining the frontend of web applications using React, TypeScript, Node.js, Express and Flask — from REST APIs, JWT authentication and CRUD workflows to MongoDB, MySQL and SQLite ",
       },
       {
         kind: "Education",
@@ -98,11 +95,11 @@ export const content = {
 
   skills: [
     { name: "Languages", items: ["Python", "JavaScript", "TypeScript", "SQL", "Java (basic)"] },
-    { name: "Frontend", items: ["React.js", "Next.js", "Vue.js", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap", "Vite", "React Router", "Axios", "React Query", "React Hook Form", "Zod"] },
+    { name: "Frontend", items: ["React.js", "Next.js", "Vue.js", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap", "Vite", "React Router", "React Query", "React Hook Form"] },
     { name: "Backend", items: ["Node.js", "Express.js", "Flask", "Flask-RESTful", "REST APIs", "JWT auth", "Authorization", "SQLAlchemy", "Celery", "CRUD"] },
     { name: "Databases", items: ["MongoDB", "MongoDB Atlas", "MySQL", "SQLite", "SQL", "NoSQL", "Database design", "Data modeling"] },
     { name: "Data & ML", items: ["Python for Data Science", "Pandas", "NumPy", "Statistics", "ML fundamentals", "DBMS", "OOP", "DSA"] },
-    { name: "Tools", items: ["Git", "GitHub", "VS Code", "Jupyter", "Linux", "Chrome DevTools", "npm", "Vercel", "Render"] },
+    { name: "Tools", items: ["Git", "GitHub", "VS Code", "Jupyter", "Linux", "Chrome DevTools", "npm", "Vercel", "Render",] },
   ],
 
   projects: [
@@ -115,7 +112,8 @@ export const content = {
         "Frontend on Vercel, backend on Render.",
       ],
       live: "https://lead-management-crm-brown.vercel.app",
-      sticker: "envelope",
+      source:"https://github.com/tithiii1903-prog/Lead-Management-CRM-",
+      sticker: "/assets/stamps/stk-leadflow.webp",
     },
     {
       title: "Hospital Management System",
@@ -125,7 +123,9 @@ export const content = {
         "REST APIs for registration, doctor onboarding, appointments and treatment tracking.",
         "Celery jobs for email notifications and CSV report generation.",
       ],
-      sticker: "tulip",
+      live: "https://frontend-mghy.vercel.app/",
+      source:"https://github.com/tithiii1903-prog/Hospital-Management-System",
+      sticker: "/assets/stamps/stk-hospital.svg",
     },
     {
       title: "Productr",
@@ -136,7 +136,8 @@ export const content = {
         "Responsive React UI with React Router and Axios.",
       ],
       live: "https://productr-seven.vercel.app",
-      sticker: "journal",
+      source:"https://github.com/tithiii1903-prog/Productr",
+      sticker: "/assets/stamps/stk-productr.svg",
     },
     {
       title: "Velvet Clean",
@@ -146,7 +147,9 @@ export const content = {
         "Dashboard analytics for orders, revenue and history in a custom-themed responsive UI.",
         "Deployed on Render with MongoDB.",
       ],
-      sticker: "quill",
+      live:"https://velvet-clean.onrender.com/",
+      source:"https://github.com/tithiii1903-prog/Velvet-clean-",
+      sticker: "/assets/stamps/stk-velvet.webp",
     },
     {
       title: "Nova",
@@ -157,14 +160,17 @@ export const content = {
       ],
       live: "https://nova-self-gamma.vercel.app",
       source: "https://github.com/tithiii1903-prog/Nova",
-      sticker: "lamp",
+      sticker: "/assets/stamps/stk-nova.webp",
     },
   ] as Project[],
 
   certificates: [
-    { kind: "Diploma", title: "Diploma in Programming", issuer: "IIT Madras · Foundation Level" },
-    { kind: "Certification", title: "Data Science & Programming", issuer: "IIT Madras" },
-    { kind: "Participant", title: "AMD Slingshot Campus Days Ideathon 2026", issuer: "Jaipur" },
+    { kind: "Diploma", title: "Diploma in Programming", issuer: "IIT Madras · Foundation Level", file: "https://example.com/certificates/diploma-programming" },
+    { kind: "Certification", title: "Data Science & Programming", issuer: "IIT Madras", file: "https://example.com/certificates/data-science" },
+    { kind: "Ideathon", title: "AMD Slingshot Campus Days 2026", issuer: "Jaipur · Participant", file: "https://example.com/certificates/amd-slingshot" },
+    { kind: "Specialization", title: "Full-Stack Web Development", issuer: "Demo Issuer · 2025", file: "https://example.com/certificates/fullstack-demo" },
+    { kind: "Coursework", title: "Machine Learning Foundations", issuer: "Demo Issuer · 2025", file: "https://example.com/certificates/ml-foundations-demo" },
+    { kind: "Workshop", title: "Cloud & REST API Architecture", issuer: "Demo Issuer · 2026", file: "https://example.com/certificates/cloud-api-demo" },
   ] as Certificate[],
 
   footer: {

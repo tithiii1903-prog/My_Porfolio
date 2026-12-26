@@ -29,8 +29,7 @@ export const experienceTemplate = () => `
       <div class="env-wrap">
         <div class="letter pw"><div class="paper" data-tear="1.4">
           <ul>${e.openTo.lines.map((l) => `<li>${l}</li>`).join("")}</ul>
-          <a class="btn solid sm" href="mailto:${content.email}" data-hot>Write to me</a>
-        </div></div>
+          </div></div>
         <button class="env" type="button" aria-expanded="false" aria-label="Open the envelope to see availability" data-hot>
           <img src="/assets/v/envelope.webp" width="681" height="630" loading="lazy" alt="">
         </button>

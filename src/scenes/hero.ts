@@ -25,10 +25,16 @@ export const heroTemplate = () => `
   <div class="stage">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-text">
-      <p class="eyebrow">${content.hero.eyebrow}</p>
+      
       <h1 class="display hero-h l" data-hl="l">${content.hero.headline[0]}</h1>
       <h1 class="display hero-h r" data-hl="r" aria-hidden="true"><em>${content.hero.headline[1]}</em></h1>
-      <p class="hero-name">${content.name}<small>${content.title}</small></p>
+      <p class="hero-name">
+        <span style="font-size: 55px;">${content.name}</span>
+        <span class="role-badge" aria-live="polite">
+          <i class="role-dot" aria-hidden="true">✿</i>
+          <span class="role-slot"><span class="role-text">${content.hero.roles[0]}</span></span>
+        </span>
+      </p>
       <p class="hero-sub">${content.hero.sub}</p>
     </div>
     <div class="hero-glow" aria-hidden="true"></div>
@@ -111,4 +117,23 @@ export function initHero(sec: HTMLElement, sprites: Map<number, HTMLImageElement
 
   // entrance (after the preloader)
   if (!RM && !isMobile()) gsap.from(hl, { yPercent: 14, opacity: 0, duration: 1.6, ease: "power3.out", stagger: 0.12, delay: 0.5 });
+
+  // rotating opaque role badge
+  const roleText = $(".role-text", sec), roleDot = $(".role-dot", sec);
+  const roles = content.hero.roles;
+  if (roleText && roles.length > 1) {
+    let idx = 0;
+    setInterval(() => {
+      idx = (idx + 1) % roles.length;
+      if (RM) {
+        roleText.textContent = roles[idx];
+        return;
+      }
+      gsap.timeline()
+        .to(roleText, { yPercent: -115, opacity: 0, duration: 0.32, ease: "power2.in" })
+        .call(() => { roleText.textContent = roles[idx]; })
+        .fromTo(roleText, { yPercent: 115, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.44, ease: "power3.out" })
+        .to(roleDot, { rotation: "+=90", duration: 0.55, ease: "power2.out" }, "<");
+    }, 2800);
+  }
 }
