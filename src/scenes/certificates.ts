@@ -22,7 +22,7 @@ const postmarkSvg = `
 export const certificatesTemplate = () => `
 <section class="sec tint-rose" id="certificates" aria-labelledby="cert-title">
   <div class="wrap">
-    ${sectionHead("05", "certificates", "Collected <em>stamps</em>", "click any stamp to turn it over").replace("<h2", '<h2 id="cert-title"')}
+    ${sectionHead("05", "certificates", "Collection", "click any stamp to turn it over").replace("<h2", '<h2 id="cert-title"')}
     <ul class="stamps-grid">
       ${content.certificates
         .map((c, i) => {
@@ -44,7 +44,7 @@ export const certificatesTemplate = () => `
                 <span class="stamp-inner back-in">
                   <small class="stamp-kind">${c.kind}</small>
                   <strong class="stamp-back-title">${c.title}</strong>
-                  <em class="stamp-issuer">${c.issuer}</em>
+                  
                   ${
                     c.file
                       ? `<a class="btn solid sm stamp-link" href="${c.file}" target="_blank" rel="noopener" data-hot><span>View certificate</span>${icons.arrow}</a>`

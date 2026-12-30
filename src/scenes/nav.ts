@@ -28,11 +28,11 @@ export function initNav(lenis: { scrollTo: (t: number | HTMLElement, o?: object)
   };
 
   let current = "hero";
-  const setActive = (id: string) => {
+  const setActive = (id: string, instant = false) => {
     current = id;
     links.forEach((l) => { const on = l.dataset.go === id; l.classList.toggle("active", on); on ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current"); });
     $$("#sheet a").forEach((l) => l.classList.toggle("active", l.dataset.go === id));
-    place(links.find((l) => l.dataset.go === id));
+    place(links.find((l) => l.dataset.go === id), instant);
   };
 
   // scroll target: the pin-spacer when the section is pinned
@@ -52,15 +52,30 @@ export function initNav(lenis: { scrollTo: (t: number | HTMLElement, o?: object)
   $$("[data-top]").forEach((b) => b.addEventListener("click", () => lenis.scrollTo(0, { duration: RM ? 0 : 1.8 })));
 
   // active section tracking
-  Object.entries(sections).forEach(([id, el]) => {
-    ScrollTrigger.create({ trigger: (el.closest(".pin-spacer") as HTMLElement) || el, start: "top 55%", end: "bottom 55%", onToggle: (s) => s.isActive && setActive(id) });
-  });
-  addEventListener("resize", () => place(links.find((l) => l.dataset.go === current), true));
-  setActive("hero"); place(links[0], true);
-  requestAnimationFrame(() => place(links[0], true));
+  const triggers = Object.entries(sections).map(([id, el]) => ({
+    id,
+    st: ScrollTrigger.create({
+      trigger: (el.closest(".pin-spacer") as HTMLElement) || el,
+      start: "top 55%",
+      end: "bottom 55%",
+      onToggle: (s) => s.isActive && setActive(id),
+    }),
+  }));
 
-  // progress hairline
+  // progress hairline & initial sync after browser scroll restoration
   const bar = $("#progress i");
+  const syncActiveFromScroll = (instant = true) => {
+    const active = triggers.find((t) => t.st.isActive);
+    setActive(active ? active.id : "hero", instant);
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    gsap.set(bar, { scaleX: window.scrollY / max });
+  };
+
+  addEventListener("resize", () => place(links.find((l) => l.dataset.go === current), true));
+  ScrollTrigger.addEventListener("refresh", () => syncActiveFromScroll(true));
+  syncActiveFromScroll(true);
+  requestAnimationFrame(() => syncActiveFromScroll(true));
+
   ScrollTrigger.create({ start: 0, end: "max", onUpdate: (s) => gsap.set(bar, { scaleX: s.progress }) });
 
   // mobile sheet

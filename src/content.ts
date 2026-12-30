@@ -165,12 +165,12 @@ export const content = {
   ] as Project[],
 
   certificates: [
-    { kind: "Diploma", title: "Diploma in Programming", issuer: "IIT Madras · Foundation Level", file: "https://example.com/certificates/diploma-programming" },
-    { kind: "Certification", title: "Data Science & Programming", issuer: "IIT Madras", file: "https://example.com/certificates/data-science" },
-    { kind: "Ideathon", title: "AMD Slingshot Campus Days 2026", issuer: "Jaipur · Participant", file: "https://example.com/certificates/amd-slingshot" },
-    { kind: "Specialization", title: "Full-Stack Web Development", issuer: "Demo Issuer · 2025", file: "https://example.com/certificates/fullstack-demo" },
-    { kind: "Coursework", title: "Machine Learning Foundations", issuer: "Demo Issuer · 2025", file: "https://example.com/certificates/ml-foundations-demo" },
-    { kind: "Workshop", title: "Cloud & REST API Architecture", issuer: "Demo Issuer · 2026", file: "https://example.com/certificates/cloud-api-demo" },
+    { kind: "Diploma", title: "Diploma in Programming", issuer: "IIT Madras", file: "https://drive.google.com/file/d/1ft9wtcyV2H_HEBoR7OAyRvB9CCshtAAR/view?usp=sharing" },
+    { kind: "Workshop", title: "Playing with AI", issuer: "IIT Madras", file: "https://drive.google.com/file/d/1bWBkhzcvmOhcNAg53EQgwYiaaOnrS0Nu/view?usp=sharing" },
+    { kind: "Volunteer", title: "City Coordinator", issuer: "Boundless Travel Society IITM-BS", file: "https://drive.google.com/file/d/1-vbbnP84TZaP8915Pdmtfz1v9DVUR_4V/view?usp=sharing" },
+    { kind: "Bootcamp", title: "Build with AI", issuer: "Google for Developers", file: "https://drive.google.com/file/d/1nrVGNNZbBO3pLbTrJaPduxcc5NgtAPR3/view?usp=sharing" },    
+    { kind: "Ideathon", title: "AMD Slingshot Campus Days 2026", issuer: "AMD India", file: "https://drive.google.com/file/d/1gr1H3t8ElJ34YnoXKfObatgG_js3r4SO/view?usp=sharing" },    
+    { kind: "Event", title: "Gemini for Bharat", issuer: "Sattva Human", file: "https://drive.google.com/file/d/14iE-SVCHxNlTUPW_idorN5el4Bw9gFMd/view?usp=sharing" },
   ] as Certificate[],
 
   footer: {
