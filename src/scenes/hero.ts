@@ -10,13 +10,13 @@ import { $, RM, clamp, isMobile, pinScene, visibleLoop, gsap } from "../util";
 const FW = 640, FH = 720, PER = 25;
 /**
  * Light-mode frames ordered by head yaw: far-left → centre → far-right (indexes into the original 24fps video).
- * Blink frames (24, 52, 56, 84) are deliberately left out so tracking never winks mid-turn.
+ * Blink frames (24, 52, 56, 82, 84) are deliberately left out so tracking never winks mid-turn.
  */
 const range = (a: number, b: number, step: number) => { const o: number[] = []; for (let f = a; step > 0 ? f <= b : f >= b; f += step) o.push(f); return o; };
 const LIGHT_TRACK = [
   ...range(48, 26, -2), // head turning to the viewer's left (far → near)
   22, 20, 16, 12, 8, 4, 0, // settling to the front-facing idle pose
-  ...range(60, 82, 2), // head turning to the viewer's right
+  ...range(60, 80, 2), // head turning to the viewer's right
 ];
 const LIGHT_CENTER = LIGHT_TRACK.indexOf(0);
 
