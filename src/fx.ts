@@ -48,14 +48,16 @@ export function initPetals() {
 export function initCursor() {
   if (!hasFinePointer) return;
   document.body.classList.add("has-cursor");
-  const cur = $("#cursor"), dot = $("b", cur), halo = $("u", cur);
-  const m = { x: innerWidth / 2, y: innerHeight / 2 }, p = { ...m };
+  const cur = $("#cursor");
+  const m = { x: innerWidth / 2, y: innerHeight / 2 };
+  const move = () => {
+    cur.style.transform = `translate3d(${m.x}px,${m.y}px,0)`;
+  };
+  move();
   addEventListener("pointermove", (e) => { m.x = e.clientX; m.y = e.clientY; }, { passive: true });
+  addEventListener("pointerdown", () => cur.classList.add("down"), { passive: true });
+  addEventListener("pointerup", () => cur.classList.remove("down"), { passive: true });
   document.addEventListener("pointerover", (e) => cur.classList.toggle("hot", !!(e.target as Element).closest("a,button,[role=tab],[data-hot]")));
   document.addEventListener("pointerover", (e) => cur.classList.toggle("grab", !!(e.target as Element).closest("[data-drag]")));
-  gsap.ticker.add(() => {
-    p.x += (m.x - p.x) * 0.3; p.y += (m.y - p.y) * 0.3;
-    dot.style.transform = `translate3d(${m.x}px,${m.y}px,0)`;
-    halo.style.transform = `translate3d(${p.x}px,${p.y}px,0)`;
-  });
+  gsap.ticker.add(move);
 }

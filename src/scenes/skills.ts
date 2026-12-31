@@ -8,7 +8,7 @@ export const skillsTemplate = () => `
     <div class="skills-art">
       <div class="art-par" data-par="0.5">
         <figure class="print wide" data-in data-rot="2.5">
-          <img src="/assets/v/takeTime.webp" width="736" height="1104" loading="lazy" alt="A vintage print of daisies, a teacup on a stack of books and a pocket watch, with the words: take time to make your soul happy">
+          <img src="/assets/v/nook.webp" width="736" height="1104" loading="lazy" alt="A vintage print of daisies, a teacup on a stack of books and a pocket watch, with the words: take time to make your soul happy">
           <i class="tape t1"></i><i class="tape t2"></i>
         </figure>
       </div>

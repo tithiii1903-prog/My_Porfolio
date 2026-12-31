@@ -121,7 +121,7 @@ export const content = {
       points: [
         "Role-based Admin, Doctor and Patient workflows with Flask-Security authentication.",
         "REST APIs for registration, doctor onboarding, appointments and treatment tracking.",
-        "Celery jobs for email notifications and CSV report generation.",
+        "Celery jobs for email notifications and CSV report.",
       ],
       live: "https://frontend-mghy.vercel.app/",
       source:"https://github.com/tithiii1903-prog/Hospital-Management-System",
@@ -175,6 +175,6 @@ export const content = {
 
   footer: {
     line: "Let's write the next chapter together.",
-    sub: "Open to internships and freelance work — say hello.",
+    sub: "Open to work — say hello.",
   },
 };
